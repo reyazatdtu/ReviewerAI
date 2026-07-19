@@ -1,0 +1,281 @@
+openapi: 3.0.3
+info:
+  title: ReviewerAI API Specification
+  description: REST API backend for the AI-Powered GitHub Code Review Assistant.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api
+    description: Local Development Server
+paths:
+  /health:
+    get:
+      summary: Health Check Endpoint
+      description: Returns health status, timestamps, and database connectivity.
+      responses:
+        '200':
+          description: Server is healthy and responsive.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+                  timestamp:
+                    type: string
+                    format: date-time
+                  env:
+                    type: object
+                    properties:
+                      nodeEnv:
+                        type: string
+                        example: development
+                      hasGithubAppId:
+                        type: boolean
+                        example: false
+                      hasGeminiKey:
+                        type: boolean
+                        example: false
+                      dbConnected:
+                        type: boolean
+                        example: false
+
+  /auth/github:
+    get:
+      summary: Redirect to GitHub OAuth Authorization URL
+      description: Redirects user browser to authenticate with the GitHub App scopes.
+      responses:
+        '302':
+          description: Redirection response pointing to github.com.
+
+  /auth/github/callback:
+    get:
+      summary: GitHub OAuth Redirect Handler
+      description: Receives authorization code, requests GitHub access token, encodes JWT, and redirects to frontend.
+      parameters:
+        - name: code
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirects back to frontend callback routing page containing the JWT parameter.
+
+  /auth/profile:
+    get:
+      summary: Get User Profile Details
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Returns decoded payload details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      githubId:
+                        type: integer
+                        example: 99999
+                      login:
+                        type: string
+                        example: coder
+                      name:
+                        type: string
+                        example: Active Developer
+                      avatarUrl:
+                        type: string
+                        example: https://avatars.githubusercontent.com/u/99999?v=4
+        '401':
+          description: Missing or expired JWT credentials.
+
+  /github/installations:
+    get:
+      summary: List User App Installations
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Array of App Installations.
+        '401':
+          description: Unauthorized.
+
+  /github/installations/{id}/repos:
+    get:
+      summary: List Installation Repositories
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Returns repository objects.
+        '401':
+          description: Unauthorized.
+
+  /github/repos/{owner}/{repo}/pulls:
+    get:
+      summary: List Repository Pull Requests
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: owner
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Pull request lists.
+
+  /github/repos/{owner}/{repo}/pulls/{number}/diff:
+    get:
+      summary: Fetch Pull Request Diff Patch
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: owner
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: number
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Raw unified diff content.
+
+  /reviews/repos/{owner}/{repo}/pulls/{number}:
+    post:
+      summary: Trigger AI Review Analysis
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: owner
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: number
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: AI Review JSON findings.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: string
+                  qualityScore:
+                    type: integer
+                  reviews:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        file:
+                          type: string
+                        line:
+                          type: integer
+                        severity:
+                          type: string
+                        title:
+                          type: string
+                        description:
+                          type: string
+                        suggestedFix:
+                          type: string
+                        exampleCode:
+                          type: string
+
+  /reviews/repos/{owner}/{repo}/pulls/{number}/publish:
+    post:
+      summary: Publish Review Comments to GitHub PR
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: owner
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: number
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reviewResult:
+                  type: object
+                installationId:
+                  type: integer
+      responses:
+        '200':
+          description: Review posted successfully.
+        '400':
+          description: Invalid request or App not installed.
+
+  /webhooks:
+    post:
+      summary: GitHub Webhook Ingest Route
+      description: Receives incoming events from GitHub App. Verifies HMAC-SHA256 signature.
+      parameters:
+        - name: x-hub-signature-256
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '202':
+          description: Signature verified and event processing accepted.
+        '400':
+          description: Invalid signature payload.
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
