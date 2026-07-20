@@ -206,8 +206,9 @@ VITE_API_URL=http://localhost:5000
 
 ### **1. Clone the Repository**
 ```bash
-git clone https://github.com/your-username/reviewer-ai.git
-cd ai-code-review
+git clone https://github.com/reyazatdtu/ReviewerAI.git
+
+cd ReviewerAI
 ```
 
 ### **2. Install Dependencies**
