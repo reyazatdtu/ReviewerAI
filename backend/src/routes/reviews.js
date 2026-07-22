@@ -16,13 +16,22 @@ router.use(authenticateJWT);
  */
 router.post('/repos/:owner/:repo/pulls/:number', async (req, res) => {
   const { owner, repo, number } = req.params;
+  const bodyDiff = req.body?.diff;
 
   try {
-    // 1. Retrieve the code changes from GitHub
-    logger.info(`[ReviewerAI] Fetching diff for PR #${number} in ${owner}/${repo}`);
-    const diff = await fetchPullRequestDiff(req.user.githubToken, owner, repo, number);
+    let diff = bodyDiff;
 
-    if (!diff || diff.trim() === '') {
+    // 1. Retrieve the code changes from GitHub if not provided in request body
+    if (!diff || typeof diff !== 'string' || diff.trim() === '') {
+      logger.info(`[ReviewerAI] Fetching diff for PR #${number} in ${owner}/${repo}`);
+      try {
+        diff = await fetchPullRequestDiff(req.user.githubToken, owner, repo, number);
+      } catch (diffErr) {
+        logger.warn(`⚠️ Could not fetch PR diff from GitHub directly: ${diffErr.message}`);
+      }
+    }
+
+    if (!diff || typeof diff !== 'string' || diff.trim() === '') {
       return res.status(400).json({ 
         error: 'No code changes found in this Pull Request (empty diff).' 
       });

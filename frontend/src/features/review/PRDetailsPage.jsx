@@ -76,7 +76,7 @@ export default function PRDetailsPage() {
   const runReviewMutation = useMutation({
     mutationFn: async () => {
       setReviewLoading(true);
-      const res = await api.post(`/api/reviews/repos/${owner}/${repo}/pulls/${number}`);
+      const res = await api.post(`/api/reviews/repos/${owner}/${repo}/pulls/${number}`, { diff });
       return res.data;
     },
     onSuccess: (data) => {

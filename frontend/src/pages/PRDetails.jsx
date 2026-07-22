@@ -55,7 +55,7 @@ export default function PRDetails() {
   const runAIReview = () => {
     setLoadingReview(true);
     setError(null);
-    axios.post(`/api/reviews/repos/${owner}/${repo}/pulls/${number}`)
+    axios.post(`/api/reviews/repos/${owner}/${repo}/pulls/${number}`, { diff })
       .then(res => {
         setReviewResult(res.data);
         setLoadingReview(false);

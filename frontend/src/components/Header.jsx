@@ -150,24 +150,39 @@ export default function Header({ setIsMobileOpen, setIsCollapsed }) {
           </button>
         </div>
 
-        {/* User profile dropdown triggers */}
+        {/* User profile dropdown triggers & explicit Sign Out button */}
         {user ? (
-          <Dropdown
-            trigger={
-              <button className="flex items-center gap-2 rounded-full focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
-                <img
-                  src={user.avatarUrl || 'https://github.com/identicons/octocat.png'}
-                  alt={user.name}
-                  className="h-8 w-8 rounded-full border border-border object-cover"
-                />
-              </button>
-            }
-            items={profileItems}
-          />
-        ) : (
-          <div className="h-8 w-8 rounded-full bg-muted border border-border flex items-center justify-center">
-            <User className="h-4 w-4 text-muted-foreground" />
+          <div className="flex items-center gap-2">
+            <Dropdown
+              trigger={
+                <button className="flex items-center gap-2 rounded-full focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 cursor-pointer">
+                  <img
+                    src={user.avatarUrl || 'https://github.com/identicons/octocat.png'}
+                    alt={user.name}
+                    className="h-8 w-8 rounded-full border border-border object-cover"
+                  />
+                  <span className="hidden lg:inline text-xs font-semibold text-foreground">{user.name || user.login}</span>
+                </button>
+              }
+              items={profileItems}
+            />
+            <button
+              onClick={logout}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card hover:bg-destructive/10 hover:border-destructive/30 hover:text-destructive text-muted-foreground text-xs font-semibold transition-all duration-150 cursor-pointer"
+              title="Sign Out and return to Login page"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign Out</span>
+            </button>
           </div>
+        ) : (
+          <button
+            onClick={logout}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-foreground text-xs font-semibold cursor-pointer"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Login Page</span>
+          </button>
         )}
       </div>
     </header>

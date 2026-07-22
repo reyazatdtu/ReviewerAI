@@ -47,8 +47,7 @@ export function AuthProvider({ children }) {
     delete api.defaults.headers.common['Authorization'];
     setToken(null);
     setUser(null);
-    const apiBaseUrl = import.meta.env.VITE_API_URL || '';
-    window.location.href = `${apiBaseUrl}/api/auth/github`;
+    window.location.href = '/';
   };
 
   return (

@@ -10,7 +10,8 @@ import {
   Github, 
   ChevronLeft, 
   Menu,
-  Sparkles
+  Sparkles,
+  LogOut
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -20,7 +21,7 @@ import { useAuth } from '../context/AuthContext.jsx';
  */
 export default function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobileOpen }) {
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
@@ -125,6 +126,22 @@ export default function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, set
             )}
           </a>
         ))}
+        <button
+          onClick={logout}
+          className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors cursor-pointer"
+          title="Sign Out to Login Page"
+        >
+          <LogOut className="h-5 w-5 shrink-0" />
+          {!isCollapsed && (
+            <motion.span
+              variants={textVariants}
+              initial="expanded"
+              animate={isCollapsed ? 'collapsed' : 'expanded'}
+            >
+              Sign Out
+            </motion.span>
+          )}
+        </button>
       </div>
     </div>
   );
