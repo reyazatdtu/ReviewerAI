@@ -16,7 +16,7 @@ import {
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { Dropdown } from './ui/dropdown.jsx';
-import axios from 'axios';
+import api from '../services/api';
 
 /**
  * Header Top Sticky Bar.
@@ -32,7 +32,7 @@ export default function Header({ setIsMobileOpen, setIsCollapsed }) {
   useEffect(() => {
     const checkHealth = async () => {
       try {
-        const res = await axios.get('/api/health');
+        const res = await api.get('/api/health');
         if (res.data?.status === 'healthy') {
           setIsHealthy(true);
         } else {
