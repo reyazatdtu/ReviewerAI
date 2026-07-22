@@ -1,4 +1,9 @@
 # 🤖 ReviewerAI - Autonomous AI Code Reviewer for GitHub Pull Requests
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-ReviewerAI-blue?style=for-the-badge)](https://reviewer-ai-gold.vercel.app)
+
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/reyazatdtu/ReviewerAI)
+
+[![Release](https://img.shields.io/github/v/release/reyazatdtu/ReviewerAI?style=for-the-badge)](https://github.com/reyazatdtu/ReviewerAI/releases)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-v18%2B-green.svg)](https://nodejs.org/)
@@ -42,6 +47,15 @@ Manual code reviews take hours of developer time and often miss critical edge ca
 5. The findings are published directly back to GitHub PRs via a **GitHub App Bot** using short-lived installation access tokens.
 
 ---
+## 🎥 Live Demo
+
+🌐 **Application**
+
+https://reviewer-ai-gold.vercel.app
+
+📦 **GitHub Repository**
+
+https://github.com/reyazatdtu/ReviewerAI
 
 ## 🚀 Key Features
 
@@ -149,36 +163,31 @@ sequenceDiagram
 - **Resilience**: Exponential Backoff Retry Strategy & Model Failover
 
 ---
+## ⭐ Why ReviewerAI?
 
-## 📁 Directory Structure
+- 🔐 GitHub OAuth Authentication
+- 🤖 Google Gemini AI Code Reviews
+- 📊 Quality Score Generation
+- 📝 Inline GitHub Review Comments
+- ⚡ Repository Browser
+- 🔄 Pull Request Browser
+- 🌙 Premium Dark Mode UI
+- 📈 Dashboard Analytics
+- 🛡️ Security Vulnerability Detection
+- 🚀 Production Ready Deployment
 
-```
-ai-code-review/
-├── backend/
-│   ├── src/
-│   │   ├── config/             # Config loaders (githubApp.js, jwt.js, logger.js)
-│   │   ├── middlewares/        # Express auth & validation middlewares
-│   │   ├── models/             # Mongoose MongoDB schemas (User, Review)
-│   │   ├── routes/             # REST routes (auth.js, github.js, reviews.js, webhooks.js)
-│   │   ├── services/           # Business logic (ai.js, github.js)
-│   │   ├── tests/              # Vitest unit & integration test suites
-│   │   └── server.js           # Express app entry point
-│   ├── .env.example            # Backend environment template
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── components/         # Reusable UI components (Button, Card, DiffViewer)
-│   │   ├── context/            # React AuthContext provider
-│   │   ├── features/           # Feature pages (Landing, Repos, PRs, Dashboard)
-│   │   ├── services/           # Axios API service configured with import.meta.env
-│   │   ├── App.jsx             # Route definitions
-│   │   └── main.jsx
-│   ├── .env.example            # Frontend environment template
-│   ├── vercel.json             # SPA rewrite configuration for Vercel
-│   └── package.json
-└── README.md
-```
+## 📁 Project Structure
 
+backend/
+frontend/
+docs/
+README.md
+
+Backend → Express + MongoDB + GitHub APIs
+
+Frontend → React + Vite + Tailwind
+
+AI → Google Gemini
 ---
 
 ## ⚙️ Environment Variables
@@ -313,7 +322,29 @@ npm run test
 - [ ] **Slack & Discord Notifications**: Send real-time instant alerts when a PR quality score drops below threshold.
 
 ---
+## 📌 Highlights
+
+✔ GitHub OAuth Authentication
+
+✔ GitHub App Bot Integration
+
+✔ AI-powered PR Review
+
+✔ Production Deployment
+
+✔ Modern React UI
+
+✔ MongoDB Database
+
+✔ Google Gemini Integration
+
+✔ Responsive Design
 
 ## 📄 License
+---
+
+If you found this project useful, consider giving it a ⭐ on GitHub!
+
+Made with ❤️ by **Md Reyaz Ali**
 
 Distributed under the **MIT License**. See `LICENSE` for more information.
