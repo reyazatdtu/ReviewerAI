@@ -61,16 +61,33 @@ Manual code reviews take hours of developer time and often miss critical edge ca
 
 ## 📷 UI Screenshots
 
-> *Placeholder: Add your application screenshots here*
+### Landing Page
 
-| Landing & OAuth Login | Repository Browser |
-| :---: | :---: |
-| ![Landing Page Placeholder](https://via.placeholder.com/600x350/0f172a/38bdf8?text=ReviewerAI+Landing+Page) | ![Repos Page Placeholder](https://via.placeholder.com/600x350/0f172a/38bdf8?text=Repository+Browser) |
+![Landing Page](docs/screenshots/2.png)
 
-| Pull Request Diff Visualizer | Published GitHub Review Comments |
-| :---: | :---: |
-| ![PR Details Placeholder](https://via.placeholder.com/600x350/0f172a/38bdf8?text=Interactive+PR+Diff+Review) | ![GitHub PR Comments Placeholder](https://via.placeholder.com/600x350/0f172a/38bdf8?text=Published+GitHub+Comments) |
+---
 
+### Repository Browser
+
+![Repository Browser](docs/screenshots/3.png)
+
+---
+
+### Pull Request Review
+
+![PR Review](docs/screenshots/4.png)
+
+---
+
+### AI Review Result
+
+![AI Review](docs/screenshots/5.png)
+
+---
+
+### Published GitHub Comment
+
+![GitHub Review](docs/screenshots/7.png)
 ---
 
 ## 🏗️ System Architecture
