@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   LayoutDashboard, 
+  Workflow,
   GitFork, 
   BarChart3, 
   Settings, 
@@ -25,6 +26,7 @@ export default function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, set
 
   const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard className="h-5 w-5" /> },
+    { name: 'Investigate', path: '/agent', icon: <Workflow className="h-5 w-5" /> },
     { name: 'Repositories', path: '/repos', icon: <GitFork className="h-5 w-5" /> },
     { name: 'Analytics', path: '/analytics', icon: <BarChart3 className="h-5 w-5" /> },
     { name: 'Settings', path: '/settings', icon: <Settings className="h-5 w-5" /> }

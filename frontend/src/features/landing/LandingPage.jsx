@@ -133,7 +133,10 @@ export default function LandingPage() {
             Submit pull requests and get inline reviews on style, security leaks, and performance optimization in seconds.
           </motion.p>
 
-          <motion.div variants={itemVariants} className="pt-4 flex justify-center">
+          <motion.div variants={itemVariants} className="pt-4 flex flex-wrap gap-3 justify-center">
+            <a href="/agent" className="inline-flex items-center rounded-lg border border-cyan-700 px-5 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-900/30">
+              Try ReviewerAI 2.0 <ArrowRight className="ml-2 h-4 w-4" />
+            </a>
             <Button
               onClick={handleLogin}
               size="lg"

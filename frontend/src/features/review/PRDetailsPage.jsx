@@ -176,6 +176,12 @@ export default function PRDetailsPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          <Link
+            to={`/agent?repo=${encodeURIComponent(owner + '/' + repo)}&pr=${number}`}
+            className="text-xs font-semibold text-primary hover:underline"
+          >
+            Investigate PR
+          </Link>
           <Button
             onClick={() => runReviewMutation.mutate()}
             loading={runReviewMutation.isPending}

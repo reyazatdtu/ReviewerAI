@@ -25,44 +25,10 @@ async function githubFetch(path, userToken, options = {}) {
   }
 
   const url = `https://api.github.com${path}`;
-  const installationId = options.installationId;
-
-  console.log("=== GITHUB API REQUEST ===");
-  console.log(`Request URL:        ${method} ${url}`);
-  console.log("Authorization Header:", `Bearer ${userToken ? String(userToken).substring(0, 10) : 'undefined'}...`);
-  console.log(`OAuth token prefix: ${userToken ? String(userToken).substring(0, 4) : 'undefined'}`);
-  if (installationId) {
-    console.log(`Installation ID:    ${installationId}`);
-  }
-  console.log("==========================");
-
   const response = await fetch(url, fetchOptions);
 
   if (!response.ok) {
-    const errBody = await response.text().catch(() => '');
-    const headersObj = {};
-    response.headers.forEach((val, key) => {
-      headersObj[key] = val;
-    });
-
-    let errJson = null;
-    try {
-      errJson = JSON.parse(errBody);
-    } catch (e) {
-      // Not JSON
-    }
-
-    console.error("--- GITHUB API FETCH ERROR ---");
-    console.error(`Request URL:  ${method} ${url}`);
-    console.error(`HTTP Status:  ${response.status} ${response.statusText}`);
-    console.error(`Headers:      `, JSON.stringify(headersObj, null, 2));
-    console.error(`Response Body:`, errBody);
-    if (errJson) {
-      console.error(`GitHub JSON:  `, JSON.stringify(errJson, null, 2));
-    }
-    console.error("------------------------------");
-
-    const err = new Error(`GitHub API responded with status ${response.status}: ${errBody || response.statusText}`);
+    const err = new Error(`GitHub API responded with status ${response.status}`);
     err.status = response.status;
     throw err;
   }
@@ -107,19 +73,13 @@ export async function fetchRepoInstallationId(userToken, owner, repo) {
   const app = getGitHubApp();
   if (app && app.octokit) {
     try {
-      const url = `GET https://api.github.com/repos/${owner}/${repo}/installation`;
-      console.log("=== GITHUB API REQUEST (JWT/App) ===");
-      console.log(`Request URL:        ${url}`);
-      console.log("==========================");
-
       const response = await app.octokit.request('GET /repos/{owner}/{repo}/installation', {
         owner,
         repo
       });
       return response.data.id;
     } catch (err) {
-      console.error("FAILED TO FETCH REPO INSTALLATION ID VIA APP OCTOKIT:");
-      console.dir(err, { depth: null });
+      logger.warn(`GitHub App installation lookup failed (${err.status || 'unavailable'})`);
     }
   }
 
@@ -131,19 +91,6 @@ export async function fetchRepoInstallationId(userToken, owner, repo) {
  * Posts review findings and overall summary comments back to the GitHub PR as the App bot.
  */
 export async function postPullRequestReviewAsApp(installationId, owner, repo, pullNumber, reviewResult) {
-  const app = getGitHubApp();
-  if (app && app.octokit) {
-    try {
-      const response = await app.octokit.apps.createInstallationAccessToken({
-        installation_id: Number(installationId)
-      });
-      console.log("Installation token created:", !!response.data?.token);
-    } catch (tokenErr) {
-      console.error("FAILED TO GENERATE INSTALLATION ACCESS TOKEN via app.octokit:");
-      console.dir(tokenErr, { depth: null });
-    }
-  }
-
   const octokit = await getInstallationClient(installationId);
   const { summary, reviews, qualityScore } = reviewResult;
 
@@ -171,9 +118,7 @@ export async function postPullRequestReviewAsApp(installationId, owner, repo, pu
       comments
     });
   } catch (error) {
-    console.error("===== GITHUB REVIEW ERROR =====");
-    console.dir(error, { depth: null });
-    throw error;
+    throw new Error(`GitHub review failed with status ${error.status || 'unavailable'}`);
   }
 }
 
@@ -188,7 +133,6 @@ export async function getInstallationClient(installationId) {
   }
 
   const numericInstallationId = Number(installationId);
-  console.log("Installation ID:", numericInstallationId);
 
   const octokit = await app.getInstallationOctokit(numericInstallationId);
   return octokit;

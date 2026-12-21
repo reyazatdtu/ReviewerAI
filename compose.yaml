@@ -1,0 +1,57 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: reviewer
+      POSTGRES_USER: reviewer
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-demo-only}
+    volumes:
+      - reviewer-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reviewer -d reviewer"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    image: reviewerai:2.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql://reviewer:${POSTGRES_PASSWORD:-local-demo-only}@db:5432/reviewer
+      REVIEWER_REPO: ${REVIEWER_REPO:-}
+      REVIEWER_READER_KEY: ${REVIEWER_READER_KEY:-}
+      REVIEWER_OPERATOR_KEY: ${REVIEWER_OPERATOR_KEY:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_WRITE_TOKEN: ${GITHUB_WRITE_TOKEN:-}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      JIRA_BASE_URL: ${JIRA_BASE_URL:-}
+      JIRA_PROJECT: ${JIRA_PROJECT:-}
+      ATLASSIAN_EMAIL: ${ATLASSIAN_EMAIL:-}
+      ATLASSIAN_API_TOKEN: ${ATLASSIAN_API_TOKEN:-}
+      CONFLUENCE_PAGE_IDS: ${CONFLUENCE_PAGE_IDS:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_INPUT_USD_PER_MILLION: ${GEMINI_INPUT_USD_PER_MILLION:-}
+      GEMINI_OUTPUT_USD_PER_MILLION: ${GEMINI_OUTPUT_USD_PER_MILLION:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  mcp:
+    profiles: ["mcp"]
+    image: reviewerai:2.0
+    command: ["python", "-m", "reviewer.mcp_server"]
+    stdin_open: true
+    environment:
+      REVIEWER_API_URL: http://app:8000/api/v2
+      REVIEWER_READER_KEY: ${REVIEWER_READER_KEY:-}
+
+volumes:
+  reviewer-data:

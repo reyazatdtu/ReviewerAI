@@ -62,7 +62,6 @@ router.get('/github/callback', async (req, res) => {
     }
 
     const accessToken = tokenData.access_token;
-    console.log("GitHub Access Token:", accessToken ? accessToken.substring(0, 10) + "..." : "MISSING");
     logger.debug(`[OAuth] Access token received (scope: ${tokenData.scope || 'default'})`);
 
     // Fetch user details from GitHub REST API
@@ -94,14 +93,6 @@ router.get('/github/callback', async (req, res) => {
       githubToken: accessToken,
       scope: tokenData.scope || ''
     };
-
-    console.log("Token Payload before signing:", {
-      githubId: tokenPayload.githubId,
-      login: tokenPayload.login,
-      name: tokenPayload.name,
-      avatarUrl: tokenPayload.avatarUrl,
-      githubTokenPrefix: tokenPayload.githubToken ? tokenPayload.githubToken.substring(0, 10) + '...' : 'MISSING'
-    });
 
     const jwtToken = signToken(tokenPayload);
 
