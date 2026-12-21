@@ -1,0 +1,17 @@
+**
+!agent/
+!agent/requirements.txt
+!agent/reviewer/
+!agent/reviewer/*.py
+!frontend/
+!frontend/package*.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.js
+!frontend/public/
+!frontend/public/**
+!frontend/src/
+!frontend/src/**
+**/.env*
+**/*.pem
+**/*.key

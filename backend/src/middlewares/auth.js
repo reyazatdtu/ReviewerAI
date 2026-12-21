@@ -20,11 +20,5 @@ export function authenticateJWT(req, res, next) {
 
   // Inject decoded token properties (like user profile and GitHub credentials) into request
   req.user = decoded;
-  console.log("req.user decoded from JWT:", {
-    login: req.user.login,
-    githubId: req.user.githubId,
-    hasGithubToken: !!req.user.githubToken,
-    githubTokenPrefix: req.user.githubToken ? req.user.githubToken.substring(0, 10) + '...' : 'MISSING'
-  });
   next();
 }

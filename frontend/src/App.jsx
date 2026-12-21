@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
@@ -27,6 +27,7 @@ const PRListPage = lazy(() => import('./features/repository/PRListPage.jsx'));
 const PRDetailsPage = lazy(() => import('./features/review/PRDetailsPage.jsx'));
 const AnalyticsPage = lazy(() => import('./features/analytics/AnalyticsPage.jsx'));
 const SettingsPage = lazy(() => import('./features/settings/SettingsPage.jsx'));
+const AgentWorkspace = lazy(() => import('./features/agent/AgentWorkspace'));
 
 /**
  * Suspense Page fallback loader.
@@ -80,19 +81,26 @@ function PublicRoute({ children }) {
  * Core Application.
  */
 export default function App() {
+  if (import.meta.env.VITE_AGENT_STANDALONE === 'true') {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<RouteLoader />}>
+          <AgentWorkspace />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
           <ToastProvider>
-            <AuthProvider>
-              <BrowserRouter>
-                <Suspense fallback={
-                  <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-                    <LoadingSpinner size="lg" />
-                  </div>
-                }>
-                  <Routes>
+            <BrowserRouter>
+              <Suspense fallback={<RouteLoader />}>
+                <Routes>
+                  <Route path="/agent" element={<AgentWorkspace />} />
+                  <Route element={<AuthProvider><Outlet /></AuthProvider>}>
                     {/* Public Auth Routes */}
                     <Route path="/" element={
                       <PublicRoute>
@@ -135,10 +143,10 @@ export default function App() {
 
                     {/* Catch-all fallback */}
                     <Route path="*" element={<Navigate to="/" replace />} />
-                  </Routes>
-                </Suspense>
-              </BrowserRouter>
-            </AuthProvider>
+                  </Route>
+                </Routes>
+              </Suspense>
+            </BrowserRouter>
           </ToastProvider>
         </ThemeProvider>
       </QueryClientProvider>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 144" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#4c6b79" opacity=".6"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#fff"/>
+      <stop offset=".85" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#3ae1bb" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#3ae1bb" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="edges"><rect width="376" height="144" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#edges)">
+    <rect width="376" height="144" fill="url(#dots)"/>
+    <circle cx="232" cy="72" r="68" fill="url(#light)"/>
+    <g stroke-width="2" fill="#0d141d">
+      <path stroke="#a398fa" d="M12 24H111C143 24 136 72 176 72H232"/>
+      <path stroke="#6789b0" d="M12 120H91C127 120 119 72 158 72H224M232 72C270 72 265 24 303 24H374" fill="none"/>
+      <path stroke="#52ccb4" d="M0 72H376M232 72C270 72 265 120 303 120H374" fill="none"/>
+      <g stroke="#a398fa"><circle cx="72" cy="24" r="5"/><circle cx="136" cy="40" r="5"/></g>
+      <g stroke="#6789b0"><circle cx="88" cy="120" r="5"/><circle cx="312" cy="24" r="5"/></g>
+      <g stroke="#54e7c8">
+        <circle cx="72" cy="72" r="5"/><circle cx="168" cy="72" r="5"/>
+        <circle cx="328" cy="72" r="5"/><circle cx="312" cy="120" r="5"/>
+        <circle cx="232" cy="72" r="24" opacity=".25"/>
+        <circle cx="232" cy="72" r="16" fill="#15443f"/>
+        <path d="m225 72 5 5 9-10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>
